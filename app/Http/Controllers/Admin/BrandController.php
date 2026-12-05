@@ -57,7 +57,7 @@ class BrandController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100', Rule::unique('brands', 'name')->ignore($brand)],
-            'logo' => 'nullable|image|max:2048',
+            'logo' => $this->imageRule(),
         ]);
         $data['slug'] = Str::slug($data['name']);
         $data['is_active'] = $request->boolean('is_active', true);

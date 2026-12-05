@@ -88,8 +88,8 @@
         tr.innerHTML = `
             <td><input type="hidden" name="items[${i}][variant_id]" value="${it.id}">
                 <div class="fw-medium">${RT.esc(it.name)}</div><small class="text-muted">${RT.esc(it.sku)} · now ${it.stock} in stock</small></td>
-            <td><input type="number" min="1" name="items[${i}][quantity]" class="form-control qty" value="${preset.quantity ?? 1}" required></td>
-            <td><input type="number" min="0" step="0.01" name="items[${i}][unit_cost]" class="form-control cost" value="${preset.unit_cost ?? it.cost_price ?? 0}" required></td>
+            <td><input type="number" min="1" name="items[${i}][quantity]" class="form-control qty" value="${RT.esc(preset.quantity ?? 1)}" required></td>
+            <td><input type="number" min="0" step="0.01" name="items[${i}][unit_cost]" class="form-control cost" value="${RT.esc(preset.unit_cost ?? it.cost_price ?? 0)}" required></td>
             <td><input name="items[${i}][batch_no]" class="form-control" value="${RT.esc(preset.batch_no ?? '')}"></td>
             <td><input type="date" name="items[${i}][expiry_date]" class="form-control" value="${RT.esc(preset.expiry_date ?? '')}"></td>
             <td class="num line">—</td>

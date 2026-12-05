@@ -36,26 +36,25 @@
         <div class="col-lg-8">
             <div class="card">
                 <div class="card-header">
-                    <form class="d-flex gap-2"><input name="q" class="form-control" placeholder="Search brands" value="{{ request('q') }}"><button class="btn btn-light">Search</button></form>
+                    <form class="rt-filterbar" data-auto-filter>
+                <label class="rt-search"><iconify-icon icon="solar:magnifer-linear"></iconify-icon><input type="search" name="q" class="form-control" placeholder="Search brands" value="{{ request('q') }}" autocomplete="off"></label>
+            </form>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-hover table-centered mb-0">
-                        <thead class="table-light"><tr><th>Brand</th><th class="num">Products</th><th>Status</th><th></th></tr></thead>
+                        <thead class="table-light"><tr><th>Brand</th><th class="num">Products</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
                         <tbody>
                             @forelse ($brands as $brand)
                                 <tr>
                                     <td class="d-flex align-items-center gap-2">
-                                        @if ($brand->logo)<img src="{{ asset($brand->logo) }}" class="thumb" alt="">@endif
+                                        @if ($brand->logo)<img src="{{ image_url($brand->logo) }}" class="thumb" alt="" loading="lazy" decoding="async">@endif
                                         <span class="fw-medium">{{ $brand->name }}</span>
                                     </td>
                                     <td class="num"><a href="{{ route('admin.products.index', ['brand' => $brand->id]) }}">{{ $brand->products_count }}</a></td>
                                     <td>{!! $brand->is_active ? '<span class="badge bg-success-subtle text-success">Active</span>' : '<span class="badge bg-secondary-subtle text-secondary">Hidden</span>' !!}</td>
-                                    <td class="text-end table-sm-actions">
-                                        <a href="{{ route('admin.brands.index', ['edit' => $brand->id]) }}" class="btn btn-sm btn-light">Edit</a>
-                                        <form method="POST" action="{{ route('admin.brands.destroy', $brand) }}" class="d-inline" data-confirm="Delete brand {{ $brand->name }}?">
-                                            @csrf @method('DELETE')
-                                            <button class="btn btn-sm btn-soft-danger">Delete</button>
-                                        </form>
+                                    <td class="text-end rt-actions" onclick="event.stopPropagation()">
+                                        @include('partials.act', ['do' => 'edit', 'href' => route('admin.brands.index', ['edit' => $brand->id])])
+                                        @include('partials.act', ['do' => 'delete', 'action' => route('admin.brands.destroy', $brand), 'method' => 'DELETE', 'confirm' => "Delete brand {$brand->name}?"])
                                     </td>
                                 </tr>
                             @empty

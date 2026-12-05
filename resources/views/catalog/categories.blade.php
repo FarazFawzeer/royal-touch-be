@@ -46,23 +46,22 @@
         <div class="col-lg-8">
             <div class="card">
                 <div class="card-header">
-                    <form class="d-flex gap-2"><input name="q" class="form-control" placeholder="Search categories" value="{{ request('q') }}"><button class="btn btn-light">Search</button></form>
+                    <form class="rt-filterbar" data-auto-filter>
+                <label class="rt-search"><iconify-icon icon="solar:magnifer-linear"></iconify-icon><input type="search" name="q" class="form-control" placeholder="Search categories" value="{{ request('q') }}" autocomplete="off"></label>
+            </form>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-hover table-centered mb-0">
-                        <thead class="table-light"><tr><th>Category</th><th class="num">Products</th><th>Status</th><th></th></tr></thead>
+                        <thead class="table-light"><tr><th>Category</th><th class="num">Products</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
                         <tbody>
                             @forelse ($categories as $c)
                                 <tr>
                                     <td>{!! $c->parent ? '<span class="text-muted">'.e($c->parent->name).' › </span>' : '' !!}<span class="fw-medium">{{ $c->name }}</span></td>
                                     <td class="num"><a href="{{ route('admin.products.index', ['category' => $c->id]) }}">{{ $c->products_count }}</a></td>
                                     <td>{!! $c->is_active ? '<span class="badge bg-success-subtle text-success">Active</span>' : '<span class="badge bg-secondary-subtle text-secondary">Hidden</span>' !!}</td>
-                                    <td class="text-end table-sm-actions">
-                                        <a href="{{ route('admin.categories.index', ['edit' => $c->id]) }}" class="btn btn-sm btn-light">Edit</a>
-                                        <form method="POST" action="{{ route('admin.categories.destroy', $c) }}" class="d-inline" data-confirm="Delete category {{ $c->name }}?">
-                                            @csrf @method('DELETE')
-                                            <button class="btn btn-sm btn-soft-danger">Delete</button>
-                                        </form>
+                                    <td class="text-end rt-actions" onclick="event.stopPropagation()">
+                                        @include('partials.act', ['do' => 'edit', 'href' => route('admin.categories.index', ['edit' => $c->id])])
+                                        @include('partials.act', ['do' => 'delete', 'action' => route('admin.categories.destroy', $c), 'method' => 'DELETE', 'confirm' => "Delete category {$c->name}?"])
                                     </td>
                                 </tr>
                             @empty

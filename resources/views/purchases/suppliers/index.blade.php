@@ -5,11 +5,13 @@
 
     <div class="card">
         <div class="card-header">
-            <form class="d-flex gap-2" style="max-width:420px"><input name="q" class="form-control" placeholder="Search name or phone" value="{{ request('q') }}"><button class="btn btn-light">Search</button></form>
+            <form class="rt-filterbar" data-auto-filter>
+                <label class="rt-search"><iconify-icon icon="solar:magnifer-linear"></iconify-icon><input type="search" name="q" class="form-control" placeholder="Search name or phone" value="{{ request('q') }}" autocomplete="off"></label>
+            </form>
         </div>
         <div class="table-responsive">
             <table class="table table-hover table-centered mb-0">
-                <thead class="table-light"><tr><th>Supplier</th><th>Contact</th><th class="num">Purchases</th><th class="num">Total bought</th><th class="num">We owe</th></tr></thead>
+                <thead class="table-light"><tr><th>Supplier</th><th>Contact</th><th class="num">Purchases</th><th class="num">Total bought</th><th class="num">We owe</th><th class="text-end">Actions</th></tr></thead>
                 <tbody>
                     @forelse ($suppliers as $s)
                         @php($due = (float) $s->total_purchased - (float) $s->total_paid)
@@ -19,9 +21,13 @@
                             <td class="num">{{ $s->purchases_count }}</td>
                             <td class="num">{{ money($s->total_purchased) }}</td>
                             <td class="num {{ $due > 0 ? 'text-danger fw-medium' : '' }}">{{ money($due) }}</td>
+                            <td class="text-end rt-actions" onclick="event.stopPropagation()">
+                                @include('partials.act', ['do' => 'view', 'href' => route('admin.suppliers.show', $s)])
+                                @include('partials.act', ['do' => 'edit', 'href' => route('admin.suppliers.edit', $s)])
+                            </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="text-center text-muted py-4">No suppliers yet.</td></tr>
+                        <tr><td colspan="6" class="text-center text-muted py-4">No suppliers yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

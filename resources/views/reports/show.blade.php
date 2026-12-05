@@ -10,12 +10,12 @@
             .'<a href="'.route('admin.reports.export', [$type, 'pdf'] + $q).'" class="btn btn-soft-danger">Download PDF</a>',
     ])
 
-    <ul class="nav nav-pills mb-3 flex-wrap gap-1">
-        <li class="nav-item"><a class="nav-link" href="{{ route('admin.reports.index', $q) }}">← Overview</a></li>
+    <nav class="rt-tabs">
+        <a class="" href="{{ route('admin.reports.index', $q) }}">← Overview</a>
         @foreach ($reportTypes as $k => $l)
-            <li class="nav-item"><a class="nav-link {{ $k === $type ? 'active' : '' }}" href="{{ route('admin.reports.show', [$k] + $q) }}">{{ $l }}</a></li>
+            <a class="{{ $k === $type ? 'active' : '' }}" href="{{ route('admin.reports.show', [$k] + $q) }}">{{ $l }}</a>
         @endforeach
-    </ul>
+    </nav>
 
     @if (empty($report['no_dates']))
         <div class="card"><div class="card-body">@include('reports.partials.range', ['action' => route('admin.reports.show', $type)])</div></div>

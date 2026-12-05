@@ -7,7 +7,7 @@
 
 (function () {
 
-     var savedConfig = sessionStorage.getItem("__TAPLOX_CONFIG__");
+     var savedConfig = sessionStorage.getItem("__TAPLOX_CONFIG__") || localStorage.getItem("__TAPLOX_CONFIG__");
 
      var html = document.getElementsByTagName("html")[0];
 
@@ -20,7 +20,7 @@
 
           menu: {
                size: "default",
-               color: "light",
+               color: "dark",
           },
      };
 
@@ -38,6 +38,10 @@
      if (savedConfig !== null) {
           config = JSON.parse(savedConfig);
      }
+     // Royal Touch: the sidebar is always the brand green and the top bar always light,
+     // even if an older saved setting says otherwise.
+     config.menu.color = "dark";
+     config.topbar.color = "light";
 
      window.config = config;
 

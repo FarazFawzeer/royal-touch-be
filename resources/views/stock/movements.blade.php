@@ -5,11 +5,12 @@
 
     <div class="card">
         <div class="card-header">
-            <form class="row g-2">
-                <div class="col-md-3"><select name="type" class="form-select"><option value="">All types</option>@foreach ($types as $k => $l)<option value="{{ $k }}" @selected(request('type') === $k)>{{ $l }}</option>@endforeach</select></div>
-                <div class="col-md-3"><input type="date" name="from" class="form-control" value="{{ request('from') }}"></div>
-                <div class="col-md-3"><input type="date" name="to" class="form-control" value="{{ request('to') }}"></div>
-                <div class="col-md-3"><button class="btn btn-primary w-100">Filter</button></div>
+            <form class="rt-filterbar" data-auto-filter>
+
+                <div class="rt-filter-fields">
+                    <select name="type" class="form-select"><option value="">All types</option>@foreach ($types as $k => $l)<option value="{{ $k }}" @selected(request('type') === $k)>{{ $l }}</option>@endforeach</select>
+                    <div class="rt-daterange"><input type="date" name="from" class="form-control" value="{{ request('from') }}" title="From"><span>to</span><input type="date" name="to" class="form-control" value="{{ request('to') }}" title="To"></div>
+                </div>
             </form>
         </div>
         <div class="table-responsive">

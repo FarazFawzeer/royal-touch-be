@@ -1,2 +1,4 @@
+# Royal Touch staff portal: private, not for search engines.
+# (The customer website is a separate site with its own robots.txt.)
 User-agent: *
-Disallow:
+Disallow: /

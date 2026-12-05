@@ -29,6 +29,7 @@ class StorefrontController extends Controller
             'currency_symbol' => Setting::get('currency_symbol'),
             'delivery_fee' => (float) Setting::get('default_delivery_fee'),
             'logo' => Setting::get('logo') ? asset(Setting::get('logo')) : null,
+            'logo_webp' => webp_url(Setting::get('logo')),
         ];
     }
 
@@ -38,7 +39,7 @@ class StorefrontController extends Controller
             ->withCount(['products' => fn ($q) => $q->availableOnline()])
             ->orderBy('name')->get()
             ->filter(fn ($b) => $b->products_count > 0)->values()
-            ->map(fn ($b) => ['id' => $b->id, 'name' => $b->name, 'slug' => $b->slug, 'logo' => $b->logo ? asset($b->logo) : null, 'products' => $b->products_count]);
+            ->map(fn ($b) => ['id' => $b->id, 'name' => $b->name, 'slug' => $b->slug, 'logo' => $b->logo ? asset($b->logo) : null, 'logo_webp' => webp_url($b->logo), 'products' => $b->products_count]);
     }
 
     public function categories()
@@ -46,7 +47,7 @@ class StorefrontController extends Controller
         return Category::where('is_active', true)
             ->withCount(['products' => fn ($q) => $q->availableOnline()])
             ->orderBy('name')->get()
-            ->map(fn ($c) => ['id' => $c->id, 'name' => $c->name, 'slug' => $c->slug, 'parent_id' => $c->parent_id, 'image' => $c->image ? asset($c->image) : null, 'products' => $c->products_count]);
+            ->map(fn ($c) => ['id' => $c->id, 'name' => $c->name, 'slug' => $c->slug, 'parent_id' => $c->parent_id, 'image' => $c->image ? asset($c->image) : null, 'image_webp' => webp_url($c->image), 'products' => $c->products_count]);
     }
 
     /** GET /api/products?search=&brand=slug&category=slug&min_price=&max_price=&sort=newest|price_asc|price_desc|name&featured=1 */
@@ -69,7 +70,7 @@ class StorefrontController extends Controller
             default => $products->latest(),
         };
 
-        return $products->paginate(min((int) $request->get('per_page', 24), 60))
+        return $products->paginate(max(1, min((int) $request->get('per_page', 24), 60)))
             ->through(fn ($p) => $this->productSummary($p));
     }
 
@@ -79,10 +80,13 @@ class StorefrontController extends Controller
             ->with(['brand', 'category', 'images', 'variants' => fn ($q) => $q->where('is_active', true)->where('stock_qty', '>', 0)])
             ->firstOrFail();
 
+        $gallery = collect([$product->image])->filter()->merge($product->images->pluck('path'))->unique()->values();
+
         return $this->productSummary($product) + [
             'description' => $product->description,
-            'images' => collect([$product->image])->filter()->map(fn ($i) => asset($i))
-                ->merge($product->images->map(fn ($i) => asset($i->path)))->unique()->values(),
+            'images' => $gallery->map(fn ($i) => asset($i))->values(),
+            // Same pictures as WebP (smaller, faster); null where no WebP copy exists.
+            'images_webp' => $gallery->map(fn ($i) => webp_url($i))->values(),
             'variant_label' => $product->variant_label,
             'variants' => $product->variants->map(fn ($v) => [
                 'id' => $v->id,
@@ -110,6 +114,11 @@ class StorefrontController extends Controller
             'items.*.variant_id' => 'required|integer|exists:product_variants,id',
             'items.*.quantity' => 'required|integer|min:1|max:50',
         ]);
+
+        // The same item listed twice counts as one line, so the stock check sees the real total.
+        $data['items'] = collect($data['items'])->groupBy('variant_id')
+            ->map(fn ($rows, $id) => ['variant_id' => (int) $id, 'quantity' => (int) $rows->sum('quantity')])
+            ->values()->all();
 
         // Only sellable variants, and not more than is in stock.
         foreach ($data['items'] as $i => $item) {
@@ -149,6 +158,7 @@ class StorefrontController extends Controller
             'category' => $p->category ? ['name' => $p->category->name, 'slug' => $p->category->slug] : null,
             'short_description' => $p->short_description,
             'image' => $p->image ? asset($p->image) : null,
+            'image_webp' => webp_url($p->image),
             'price_from' => $prices->min(),
             'price_to' => $prices->max(),
             'is_featured' => $p->is_featured,

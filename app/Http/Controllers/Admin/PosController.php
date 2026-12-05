@@ -110,6 +110,11 @@ class PosController extends Controller
         }
 
         DB::transaction(function () use ($sale) {
+            // Lock and re-check, so a double click can't return the stock twice.
+            $sale = Sale::whereKey($sale->id)->lockForUpdate()->first();
+            if ($sale->status === 'void') {
+                return;
+            }
             $this->inventory->restore($sale, 'pos_void', "Receipt {$sale->sale_no} voided");
             $sale->update(['status' => 'void']);
         });

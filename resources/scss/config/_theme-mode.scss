@@ -7,19 +7,19 @@
     --#{$prefix}logo-lg-height: 26px;
     --#{$prefix}logo-sm-height: 24px;
 
-    --#{$prefix}sidebar-width: 250px;
+    --#{$prefix}sidebar-width: 240px;
     --#{$prefix}sidebar-width-sm: 75px;
     --#{$prefix}sidebar-item-icon-size: 18px;
-    --#{$prefix}sidebar-item-font-size: 15px;
-    --#{$prefix}sidebar-item-padding-x: 15px;
+    --#{$prefix}sidebar-item-font-size: 14px;
+    --#{$prefix}sidebar-item-padding-x: 14px;
     --#{$prefix}sidebar-item-padding-y: 10px;
     --#{$prefix}sidebar-item-margin-y: 2px;
 
-    --#{$prefix}topbar-height: 70px;
+    --#{$prefix}topbar-height: 68px;
     --#{$prefix}footer-height: 60px;
 
-    --#{$prefix}input-border-color: #d8dfe7;
-    --#{$prefix}input-focus-border-color: #b0b0bb;
+    --#{$prefix}input-border-color: #dfe7e4;
+    --#{$prefix}input-focus-border-color: #86c4b2;
 }
 
 
@@ -27,7 +27,7 @@
 html[data-bs-theme="dark"],
 [data-bs-theme="dark"] {
 
-    --#{$prefix}border-color: #2f3944;
+    --#{$prefix}border-color: #1d302b;
 
     --#{$prefix}light: #{$body-tertiary-bg-dark};
     --#{$prefix}dark: #{$body-tertiary-color-dark};
@@ -36,10 +36,11 @@ html[data-bs-theme="dark"],
     --#{$prefix}dark-rgb: #{to-rgb($body-tertiary-color-dark)};
 
     // Heading Variable
-    --#{$prefix}headings-color: #{$body-color-dark};
+    --#{$prefix}headings-color: #{$headings-color-dark};
+    --#{$prefix}heading-color: #{$headings-color-dark};
 
-    --#{$prefix}input-border-color: #3a4551;
-    --#{$prefix}input-focus-border-color: #4a5663;
+    --#{$prefix}input-border-color: #243a34;
+    --#{$prefix}input-focus-border-color: #2f7a66;
 }
 
 
@@ -53,24 +54,24 @@ html[data-sidebar-color="light"] {
 }
 
 
-/* Sidebar Dark */
+/* Sidebar Dark (Royal Plum) */
 html[data-sidebar-color="dark"] {
-    --#{$prefix}sidebar-bg: #393f4a;
-    --#{$prefix}sidebar-item-color: #afb9cf;
-    --#{$prefix}sidebar-item-hover-bg: #4697ce;
-    --#{$prefix}sidebar-item-hover-color: #{$white};
-    --#{$prefix}sidebar-border-color: #2f3944;
+    --#{$prefix}sidebar-bg: #0e332e;
+    --#{$prefix}sidebar-item-color: #b9d0c8;
+    --#{$prefix}sidebar-item-hover-bg: rgba(255, 255, 255, .08);
+    --#{$prefix}sidebar-item-hover-color: #ffffff;
+    --#{$prefix}sidebar-border-color: transparent;
 }
 
 
 /* Sidebar Dark (Dark Mode Only) */
 html[data-bs-theme="dark"][data-sidebar-color="dark"],
 html[data-bs-theme="dark"][data-sidebar-color="light"] {
-    --#{$prefix}sidebar-bg: #282f36;
-    --#{$prefix}sidebar-item-color: #afb9cf;
-    --#{$prefix}sidebar-item-hover-bg: #303943;
+    --#{$prefix}sidebar-bg: #0c241f;
+    --#{$prefix}sidebar-item-color: #b9d0c8;
+    --#{$prefix}sidebar-item-hover-bg: rgba(255, 255, 255, .05);
     --#{$prefix}sidebar-item-hover-color: #{$white};
-    --#{$prefix}sidebar-border-color: #2f3944;
+    --#{$prefix}sidebar-border-color: transparent;
 }
 
 
@@ -78,7 +79,7 @@ html[data-bs-theme="dark"][data-sidebar-color="light"] {
 html[data-topbar-color="light"] {
     --#{$prefix}topbar-bg: #ffffff;
     --#{$prefix}topbar-item-color: #707793;
-    --#{$prefix}topbar-search-bg: #f8f7fa;
+    --#{$prefix}topbar-search-bg: #edf2ef;
 }
 
 
@@ -93,7 +94,7 @@ html[data-topbar-color="dark"] {
 /* Topbar Dark (Dark Mode Only) */
 html[data-bs-theme="dark"][data-topbar-color="dark"],
 html[data-bs-theme="dark"][data-topbar-color="light"] {
-    --#{$prefix}topbar-bg: #282f36;
-    --#{$prefix}topbar-item-color: #afb9cf;
-    --#{$prefix}topbar-search-bg: #303943;
+    --#{$prefix}topbar-bg: #0d1a17;
+    --#{$prefix}topbar-item-color: #a7bab3;
+    --#{$prefix}topbar-search-bg: #142521;
 }

@@ -89,6 +89,12 @@ class OrderService
         }
 
         DB::transaction(function () use ($order, $status, $note, $userId) {
+            // Lock the order and work from its saved state, so two clicks can't take the stock twice.
+            $fresh = Order::whereKey($order->id)->lockForUpdate()->first();
+            if ($fresh->status === $status) {
+                return;
+            }
+            $order->setRawAttributes($fresh->getAttributes(), true);
             $holdsStock = in_array($status, Order::STOCK_HELD, true);
 
             if ($holdsStock && ! $order->stock_deducted) {

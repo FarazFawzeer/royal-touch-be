@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0e332e">
+    <title>You're offline</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; }
+        body {
+            display: flex; align-items: center; justify-content: center; padding: 24px;
+            font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #10302a; text-align: center;
+            background:
+                radial-gradient(60% 40% at 50% 0%, rgba(84, 168, 138, .45) 0%, rgba(84, 168, 138, 0) 70%),
+                linear-gradient(180deg, #14473f 0%, #0e332e 50%, #0a2622 100%);
+        }
+        .wrap { width: 100%; max-width: 360px; }
+        .logo { width: 200px; max-width: 70%; margin-bottom: 24px; }
+        .card { background: #fff; border-radius: 20px; padding: 30px 26px 26px; box-shadow: 0 30px 60px -24px rgba(4, 22, 19, .65); }
+        .icon { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 16px; display: grid; place-items: center; background: #eef5f2; color: #13735f; }
+        h1 { font-size: 20px; margin: 0 0 8px; letter-spacing: -.01em; }
+        p { margin: 0 0 22px; color: #5d726b; font-size: 14px; line-height: 1.5; }
+        button {
+            width: 100%; height: 48px; border: 0; border-radius: 12px; cursor: pointer;
+            background: linear-gradient(135deg, #1a8a71, #13735f 55%, #0f5f4f); color: #fff; font: inherit; font-weight: 700; font-size: 15px;
+        }
+        button:active { transform: translateY(1px); }
+        @media (prefers-color-scheme: dark) {
+            .card { background: #10201c; color: #eef5f2; }
+            .icon { background: #162924; color: #3fb894; }
+            p { color: #9fb5ad; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <img class="logo" src="/images/brand/logo-full.png" alt="Royal Touch">
+        <div class="card">
+            <div class="icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5.2 12.3a10 10 0 0 1 13.6 0"/><path d="M8.5 15.8a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/><path d="M3 3l18 18"/></svg>
+            </div>
+            <h1>You're offline</h1>
+            <p>Check your internet connection. Your work is safe on the server.</p>
+            <button type="button" onclick="location.reload()">Try again</button>
+        </div>
+    </div>
+    <script>window.addEventListener('online', () => location.reload());</script>
+</body>
+</html>

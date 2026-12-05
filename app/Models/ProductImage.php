@@ -15,6 +15,6 @@ class ProductImage extends Model
 
     public function getUrlAttribute(): string
     {
-        return asset($this->path);
+        return image_url($this->path);
     }
 }

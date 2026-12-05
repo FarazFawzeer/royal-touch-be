@@ -121,7 +121,7 @@
                             <div class="d-flex flex-wrap gap-2 mt-3">
                                 @foreach ($product->images as $img)
                                     <label class="text-center small">
-                                        <img src="{{ $img->url }}" class="thumb d-block mb-1" alt="">
+                                        <img src="{{ $img->url }}" class="thumb d-block mb-1" alt="" loading="lazy" decoding="async">
                                         <input type="checkbox" name="remove_images[]" value="{{ $img->id }}"> remove
                                     </label>
                                 @endforeach
@@ -165,7 +165,7 @@
             <td><input name="variants[${i}][barcode]" class="form-control form-control-sm" value="${val('barcode')}" placeholder="scan"></td>
             <td><input name="variants[${i}][retail_price]" type="number" step="0.01" min="0" class="form-control form-control-sm" value="${val('retail_price')}" required></td>
             <td><input name="variants[${i}][wholesale_price]" type="number" step="0.01" min="0" class="form-control form-control-sm" value="${val('wholesale_price')}"></td>
-            <td><input name="variants[${i}][low_stock_threshold]" type="number" min="0" class="form-control form-control-sm" style="min-width:60px" value="${v.low_stock_threshold ?? lowDefault}"></td>
+            <td><input name="variants[${i}][low_stock_threshold]" type="number" min="0" class="form-control form-control-sm" style="min-width:60px" value="${RT.esc(v.low_stock_threshold ?? lowDefault)}"></td>
             ${isNew ? `
             <td class="table-info"><input name="variants[${i}][opening_qty]" type="number" min="0" class="form-control form-control-sm" value="${val('opening_qty')}"></td>
             <td class="table-info"><input name="variants[${i}][opening_cost]" type="number" step="0.01" min="0" class="form-control form-control-sm" value="${val('opening_cost')}"></td>

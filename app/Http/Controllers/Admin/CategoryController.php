@@ -61,7 +61,7 @@ class CategoryController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'parent_id' => ['nullable', 'exists:categories,id'],
-            'image' => 'nullable|image|max:2048',
+            'image' => $this->imageRule(),
         ]);
         $slug = Str::slug($data['name']);
         $exists = Category::where('slug', $slug)->when($category, fn ($q) => $q->whereKeyNot($category->id))->exists();

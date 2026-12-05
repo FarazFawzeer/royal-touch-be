@@ -1,75 +1,146 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>{{ $invoice->invoice_no }}</title>
-<style>
-    @page { margin: 28px 34px; }
-    body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #222; }
-    .head td { vertical-align: top; }
-    h1 { font-size: 22px; margin: 0; color: #5b3e96; }
-    .muted { color: #777; }
-    table { width: 100%; border-collapse: collapse; }
-    .items th { background: #f1eef6; text-align: left; padding: 7px; font-size: 10px; text-transform: uppercase; }
-    .items td { padding: 7px; border-bottom: 1px solid #e5e5e5; }
-    .r { text-align: right; }
-    .totals td { padding: 4px 7px; }
-    .big { font-size: 14px; font-weight: bold; }
-    .stamp { display: inline-block; padding: 4px 12px; border: 2px solid; font-weight: bold; text-transform: uppercase; }
-</style></head>
+<html lang="en"><head><meta charset="utf-8"><title>Invoice {{ $invoice->invoice_no }} - {{ setting('business_name', config('app.name')) }}</title>
+@include('documents.styles')
+</head>
 <body>
-    <table class="head">
+@php
+    $cur = setting('currency_symbol', 'Rs.');
+    $m = fn ($v) => number_format((float) $v, 2);
+    $logo = setting('logo') && file_exists(public_path(setting('logo'))) ? public_path(setting('logo')) : public_path('images/brand/logo-on-white.png');
+    $c = $invoice->customer;
+    $days = $invoice->due_date ? $invoice->invoice_date->diffInDays($invoice->due_date) : 0;
+    $terms = $days > 0 ? "Net {$days} days" : 'Due on receipt';
+    $stamp = ['paid' => ['Paid', '#1f8a5b'], 'partial' => ['Part paid', '#c27c0e'], 'void' => ['Void', '#8a928f']][$invoice->status] ?? null;
+    if ($invoice->is_overdue) $stamp = ['Overdue', '#b4433f'];
+    $termLines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) setting('invoice_terms')))));
+@endphp
+
+    {{-- Header: logo | Invoice, number, balance due --}}
+    <table>
         <tr>
-            <td style="width:55%">
-                @if (setting('logo') && file_exists(public_path(setting('logo'))))
-                    <img src="{{ public_path(setting('logo')) }}" style="max-height:60px; margin-bottom:6px"><br>
-                @endif
-                <h1>{{ setting('business_name') }}</h1>
-                <div class="muted">{{ setting('business_address') }}<br>{{ setting('business_phone') }} {{ setting('business_email') }}</div>
-            </td>
+            <td style="width:55%"><img class="doc-logo" src="{{ $logo }}"></td>
             <td class="r">
-                <div style="font-size:20px; font-weight:bold">INVOICE</div>
-                <div><b>{{ $invoice->invoice_no }}</b></div>
-                <div>Date: {{ $invoice->invoice_date->format('d M Y') }}</div>
-                @if ($invoice->due_date)<div>Due: {{ $invoice->due_date->format('d M Y') }}</div>@endif
-                <div style="margin-top:6px">
-                    @php($colors = ['paid' => '#2e7d32', 'partial' => '#ef6c00', 'unpaid' => '#c62828', 'void' => '#777'])
-                    <span class="stamp" style="color: {{ $colors[$invoice->status] }}">{{ $invoice->status === 'partial' ? 'Part paid' : $invoice->status }}</span>
-                </div>
+                <div class="doc-title">Invoice</div>
+                <div class="doc-no"># {{ $invoice->invoice_no }}</div>
+                <div class="doc-due-label">Balance Due</div>
+                <div class="doc-due">{{ $cur }} {{ $m($invoice->balance) }}</div>
+                @if ($stamp)<div class="doc-stamp" style="color: {{ $stamp[1] }}; border-color: {{ $stamp[1] }}">{{ $stamp[0] }}</div>@endif
             </td>
         </tr>
     </table>
 
-    <div style="margin: 18px 0 12px">
-        <div class="muted" style="font-size:10px; text-transform:uppercase">Bill to</div>
-        <b>{{ $invoice->customer->business_name ?: $invoice->customer->name }}</b><br>
-        @if ($invoice->customer->business_name){{ $invoice->customer->name }}<br>@endif
-        {{ $invoice->customer->address }} {{ $invoice->customer->city }}<br>
-        {{ $invoice->customer->phone }}
+    {{-- From | dates --}}
+    <table style="margin-top:18px">
+        <tr>
+            <td style="width:55%">
+                <div class="biz-name">{{ setting('business_name') }}</div>
+                @if (setting('business_reg_no'))<div>REG : {{ setting('business_reg_no') }}</div>@endif
+                @if (setting('business_address'))<div>{!! nl2br(e(setting('business_address'))) !!}</div>@endif
+                <div>{{ collect([setting('business_phone'), setting('business_email')])->filter()->implode(' | ') }}</div>
+                @if (setting('business_website'))<div>{{ setting('business_website') }}</div>@endif
+            </td>
+            <td>
+                <table class="meta">
+                    <tr><td class="k">Invoice Date :</td><td class="v">{{ $invoice->invoice_date->format('d M Y') }}</td></tr>
+                    <tr><td class="k">Terms :</td><td class="v">{{ $terms }}</td></tr>
+                    <tr><td class="k">Due Date :</td><td class="v">{{ ($invoice->due_date ?? $invoice->invoice_date)->format('d M Y') }}</td></tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    {{-- Bill to --}}
+    <div style="margin-top:16px">
+        <div class="billto-label">Bill To</div>
+        <div class="billto-name">{{ $c->business_name ?: $c->name }}</div>
+        @if ($c->business_name && $c->name)<div>Attn: {{ $c->name }}</div>@endif
+        @if ($c->address || $c->city)<div>{{ collect([$c->address, $c->city])->filter()->implode(', ') }}</div>@endif
+        @if ($c->phone || $c->email)<div class="muted">{{ collect([$c->phone, $c->email])->filter()->implode(' | ') }}</div>@endif
     </div>
 
+    {{-- Items --}}
     <table class="items">
-        <thead><tr><th style="width:5%">#</th><th>Item</th><th class="r" style="width:10%">Qty</th><th class="r" style="width:17%">Price</th><th class="r" style="width:18%">Amount</th></tr></thead>
+        <thead>
+            <tr>
+                <th style="width:5%">#</th>
+                <th>Item &amp; Description</th>
+                <th class="r" style="width:9%">Qty</th>
+                <th class="r" style="width:16%">Rate</th>
+                <th class="r" style="width:18%">Amount</th>
+            </tr>
+        </thead>
         <tbody>
             @foreach ($invoice->items as $i => $item)
                 <tr>
                     <td>{{ $i + 1 }}</td>
-                    <td>{{ $item->product_name }}{{ $item->variant_name && $item->variant_name !== 'Standard' ? ' — '.$item->variant_name : '' }}</td>
-                    <td class="r">{{ $item->quantity }}</td>
-                    <td class="r">{{ number_format($item->unit_price, 2) }}</td>
-                    <td class="r">{{ number_format($item->line_total, 2) }}</td>
+                    <td>
+                        <div class="item-name">{{ $item->product_name }}</div>
+                        @if ($item->variant_name && $item->variant_name !== 'Standard')<div class="item-sub"><b>Size / shade:</b> {{ $item->variant_name }}</div>@endif
+                    </td>
+                    <td class="num">{{ rtrim(rtrim(number_format($item->quantity, 2), '0'), '.') }}</td>
+                    <td class="num">{{ $m($item->unit_price) }}</td>
+                    <td class="num">{{ $m($item->line_total) }}</td>
                 </tr>
             @endforeach
         </tbody>
     </table>
 
-    <table class="totals" style="width:45%; margin-left:55%; margin-top:10px">
-        <tr><td>Subtotal</td><td class="r">{{ money($invoice->subtotal) }}</td></tr>
-        @if ($invoice->discount > 0)<tr><td>Discount</td><td class="r">- {{ money($invoice->discount) }}</td></tr>@endif
-        <tr class="big"><td>Total</td><td class="r">{{ money($invoice->total) }}</td></tr>
-        <tr><td>Paid</td><td class="r">{{ money($invoice->paid_amount) }}</td></tr>
-        <tr class="big"><td>Balance due</td><td class="r">{{ money($invoice->balance) }}</td></tr>
+    {{-- Payments received against this invoice --}}
+    @if ($invoice->payments->count())
+        <div class="section-title">Payments Received</div>
+        <table class="sub">
+            <thead><tr><th style="width:5%">#</th><th>Method &amp; Reference</th><th style="width:22%">Date</th><th class="r" style="width:18%">Amount</th></tr></thead>
+            <tbody>
+                @foreach ($invoice->payments->sortBy('payment_date')->values() as $i => $p)
+                    <tr>
+                        <td>{{ $i + 1 }}</td>
+                        <td><span class="b">{{ ucwords(str_replace('_', ' ', $p->method)) }}</span>@if ($p->reference)<div class="item-sub"><b>Ref:</b> {{ $p->reference }}</div>@endif</td>
+                        <td>{{ \Illuminate\Support\Carbon::parse($p->payment_date)->format('d M Y') }}</td>
+                        <td class="num">{{ $m($p->amount) }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
+
+    {{-- Totals --}}
+    <table class="totals">
+        <tr><td class="k">Sub Total</td><td class="num">{{ $m($invoice->subtotal) }}</td></tr>
+        @if ($invoice->discount > 0)<tr><td class="k">Discount</td><td class="num minus">(-) {{ $m($invoice->discount) }}</td></tr>@endif
+        <tr class="strong"><td>Total</td><td class="num">{{ $cur }} {{ $m($invoice->total) }}</td></tr>
+        @if ($invoice->paid_amount > 0)<tr><td class="k">Payments Made</td><td class="num minus">(-) {{ $m($invoice->paid_amount) }}</td></tr>@endif
+        <tr class="due"><td>Balance Due</td><td class="num">{{ $cur }} {{ $m($invoice->balance) }}</td></tr>
     </table>
 
-    @if ($invoice->notes)<p style="margin-top:18px"><b>Notes:</b> {!! nl2br(e($invoice->notes)) !!}</p>@endif
-    @if (setting('invoice_terms'))<p class="muted" style="margin-top:12px">{{ setting('invoice_terms') }}</p>@endif
+    @if ($invoice->notes)
+        <div class="section-title">Notes</div>
+        <div class="muted">{!! nl2br(e($invoice->notes)) !!}</div>
+    @endif
 
-    <p class="muted" style="margin-top:40px; text-align:center">Thank you for your business.</p>
+    @if (count($termLines))
+        <div class="terms">
+            <div class="section-title" style="margin-top:0">Terms &amp; Conditions</div>
+            <ol>@foreach ($termLines as $t)<li>{{ $t }}</li>@endforeach</ol>
+        </div>
+    @endif
+
+    {{-- Signatures --}}
+    <table class="signs">
+        <tr>
+            <td>
+                <div class="sign-line">
+                    <div class="b">{{ setting('signatory_name') ?: setting('business_name') }}</div>
+                    <div class="muted">Authorized Signature</div>
+                </div>
+            </td>
+            <td class="r">
+                <div class="sign-line" style="margin-left:auto">
+                    <div class="b">{{ $c->business_name ?: $c->name }}</div>
+                    <div class="muted">Customer Signature</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="thanks">Thank you for your business.</div>
 </body></html>

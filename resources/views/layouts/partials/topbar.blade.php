@@ -25,13 +25,15 @@
                         <iconify-icon icon="solar:hamburger-menu-outline" class="fs-24 align-middle"></iconify-icon>
                     </button>
                 </div>
+                <a href="{{ route('root') }}" class="d-xl-none">@include('partials.brand-logo', ['mark' => true, 'tile' => 36])</a>
+                <p class="rt-topbar-title d-none d-sm-block">{{ $subtitle ?? 'Dashboard' }}</p>
                 @if ($u->canAccess('pos'))
-                    <a href="{{ route('admin.pos.index') }}" class="btn btn-sm btn-primary d-none d-md-inline-flex align-items-center gap-1">
+                    <a href="{{ route('admin.pos.index') }}" class="btn btn-sm btn-primary d-none d-lg-inline-flex align-items-center gap-1 ms-2">
                         <iconify-icon icon="solar:cart-large-minimalistic-outline"></iconify-icon> POS
                     </a>
                 @endif
                 @if ($u->canAccess('orders'))
-                    <a href="{{ route('admin.orders.create') }}" class="btn btn-sm btn-outline-primary d-none d-md-inline-flex align-items-center gap-1">
+                    <a href="{{ route('admin.orders.create') }}" class="btn btn-sm btn-light d-none d-lg-inline-flex align-items-center gap-1">
                         <iconify-icon icon="solar:add-circle-outline"></iconify-icon> New order
                     </a>
                 @endif
@@ -54,11 +56,11 @@
                         @endif
                     </button>
                     <div class="dropdown-menu py-0 dropdown-lg dropdown-menu-end" aria-labelledby="alerts-dropdown">
-                        <div class="p-2 border-bottom bg-light bg-opacity-50">
+                        <div class="px-3 py-2 border-bottom">
                             <h6 class="m-0 fs-16 fw-semibold">Alerts</h6>
                         </div>
                         @forelse ($alerts as $a)
-                            <a href="{{ $a['url'] }}" class="dropdown-item p-2 border-bottom text-wrap d-flex align-items-center gap-2">
+                            <a href="{{ $a['url'] }}" class="dropdown-item p-2 text-wrap d-flex align-items-center gap-2">
                                 <span class="avatar-sm flex-shrink-0">
                                     <span class="avatar-title bg-{{ $a['color'] }}-subtle text-{{ $a['color'] }} rounded-circle fs-20">
                                         <iconify-icon icon="{{ $a['icon'] }}"></iconify-icon>
@@ -73,13 +75,13 @@
                 </div>
 
                 <div class="dropdown topbar-item">
-                    <a type="button" class="topbar-button d-flex align-items-center gap-2" id="page-header-user-dropdown"
+                    <a type="button" class="rt-user-chip" id="page-header-user-dropdown"
                         data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <img class="rounded-circle" width="32" height="32" style="object-fit:cover"
-                            src="{{ $u->image_path ? asset($u->image_path) : asset('images/users/avatar-6.jpg') }}" alt="">
+                        <img
+                            src="{{ image_url($u->image_path, 'images/users/avatar-6.jpg') }}" alt="">
                         <span class="d-none d-lg-inline text-start lh-sm">
                             <span class="d-block fw-medium">{{ $u->name }}</span>
-                            <small class="text-muted">{{ $u->type }}</small>
+                            <small class="text-muted text-capitalize">{{ $u->type }}</small>
                         </span>
                     </a>
                     <div class="dropdown-menu dropdown-menu-end">
@@ -87,6 +89,9 @@
                         <a class="dropdown-item" href="{{ route('admin.profile.edit') }}">
                             <iconify-icon icon="solar:user-outline" class="align-middle me-2 fs-18"></iconify-icon>My profile
                         </a>
+                        <button type="button" class="dropdown-item d-none" data-rt-install>
+                            <iconify-icon icon="solar:smartphone-2-outline" class="align-middle me-2 fs-18"></iconify-icon>Install app
+                        </button>
                         <div class="dropdown-divider my-1"></div>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf

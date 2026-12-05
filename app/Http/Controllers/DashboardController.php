@@ -27,6 +27,18 @@ class DashboardController extends Controller
             $data['monthChannels'] = $month;
             $data['daily'] = $reports->dailyRevenue(now()->subDays(29), now());
             $data['receivable'] = (float) Invoice::whereIn('status', ['unpaid', 'partial'])->selectRaw('SUM(total - paid_amount) v')->value('v');
+
+            // Comparisons: today vs yesterday, this month so far vs the same days last month
+            $yesterday = $reports->channelTotals(now()->subDay(), now()->subDay());
+            $data['yesterdaySales'] = array_sum(array_column($yesterday, 'revenue'));
+            $lastMonthStart = now()->subMonthNoOverflow()->startOfMonth();
+            $lastMonthEnd = $lastMonthStart->copy()->addDays(now()->day - 1)->min($lastMonthStart->copy()->endOfMonth());
+            $lastMonth = $reports->channelTotals($lastMonthStart, $lastMonthEnd);
+            $data['lastMonthSales'] = array_sum(array_column($lastMonth, 'revenue'));
+            $data['lastMonthGross'] = $data['lastMonthSales'] - array_sum(array_column($lastMonth, 'cost'));
+
+            $top = $reports->build('products', now()->startOfMonth(), now());
+            $data['topProducts'] = array_map(fn ($r) => ['name' => $r[0], 'qty' => $r[2], 'revenue' => $r[3]], array_slice($top['rows'], 0, 5));
         }
 
         if ($user->canAccess('orders')) {

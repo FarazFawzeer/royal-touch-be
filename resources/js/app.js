@@ -380,6 +380,7 @@ class ThemeLayout {
     setSwitchFromConfig() {
 
         sessionStorage.setItem('__TAPLOX_CONFIG__', JSON.stringify(this.config));
+        try { localStorage.setItem('__TAPLOX_CONFIG__', JSON.stringify(this.config)); } catch (e) {} // remember across tabs
 
         document.querySelectorAll('.settings-bar input[type=radio]').forEach(function (checkbox) {
             checkbox.checked = false;

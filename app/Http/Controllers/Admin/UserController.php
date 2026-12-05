@@ -27,6 +27,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
+        $this->guardGrant($data);
         User::create($data);
 
         return redirect()->route('admin.users.index')->with('success', 'Staff login created.');
@@ -34,12 +35,15 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
+        $this->guardTarget($user);
         return view('admin.create', ['user' => $user, 'types' => User::TYPES]);
     }
 
     public function update(Request $request, User $user)
     {
+        $this->guardTarget($user);
         $data = $this->validated($request, $user);
+        $this->guardGrant($data);
 
         if ($user->is(auth()->user()) && ($data['type'] !== 'Super Admin' || ! $data['is_active']) && $user->isSuperAdmin()) {
             return back()->with('error', 'You cannot remove your own owner access or switch off your own login.');
@@ -63,6 +67,24 @@ class UserController extends Controller
         return back()->with('success', "{$user->name}'s login has been switched off.");
     }
 
+    /** Only an owner (Super Admin) may change an owner's login. Stops a manager taking over the owner account. */
+    private function guardTarget(User $user): void
+    {
+        abort_if($user->isSuperAdmin() && ! auth()->user()->isSuperAdmin(), 403, 'Only an owner can change an owner login.');
+    }
+
+    /** Nobody can give out owner rights, or areas they do not have themselves, unless they are an owner. */
+    private function guardGrant(array $data): void
+    {
+        $me = auth()->user();
+        if ($me->isSuperAdmin()) {
+            return;
+        }
+        abort_if($data['type'] === 'Super Admin', 403, 'Only an owner can create another owner.');
+        $extra = array_diff($data['permissions'] ?? [], $me->modules());
+        abort_if($extra, 403, 'You can only give access to areas you have yourself.');
+    }
+
     private function validated(Request $request, ?User $user = null): array
     {
         $data = $request->validate([
@@ -73,7 +95,7 @@ class UserController extends Controller
             'type' => ['required', Rule::in(User::TYPES)],
             'permissions' => 'nullable|array',
             'permissions.*' => Rule::in(array_keys(User::MODULES)),
-            'image_path' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+            'image_path' => $this->imageRule(),
         ]);
 
         if (empty($data['password'])) {

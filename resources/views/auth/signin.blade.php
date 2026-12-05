@@ -1,60 +1,56 @@
 @extends('layouts.base', ['subtitle' => 'Login'])
 
-@section('body-attribuet')
-    class="authentication-bg"
-@endsection
-
 @section('content')
-    <div class="account-pages py-5">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-6 col-lg-5">
-                    <div class="card border-0 shadow-lg">
-                        <div class="card-body p-5">
-                            <div class="text-center">
-                                <div class="mx-auto mb-3 text-center">
-                                    @include('partials.brand-logo', ['size' => 24, 'height' => 64])
-                                </div>
-                                <p class="text-muted">Sign in to the admin panel</p>
-                            </div>
-                            <form method="POST" action="{{ route('login.post') }}" class="mt-4">
-                                @csrf
+    <main class="rt-login">
+        <div class="rt-login-inner">
+            <div class="rt-login-brand">
+                @include('partials.brand-logo', ['width' => 230])
+            </div>
 
-                                <div class="mb-3">
-                                    <label for="email" class="form-label">Email Address</label>
-                                    <input type="email" class="form-control" id="email" name="email"
-                                        value="{{ old('email') }}" placeholder="Enter your email" required>
-                                    @error('email')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
+            <div class="rt-login-card">
+                <h1 class="rt-login-title">Sign in</h1>
 
-                                <div class="mb-3">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <label for="password" class="form-label">Password</label>
-                                    </div>
-                                    <input type="password" class="form-control" id="password" name="password"
-                                        placeholder="Enter your password" required>
-                                    @error('password')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
-
-                                <div class="form-check mb-3">
-                                    <input type="checkbox" class="form-check-input" id="remember" name="remember">
-                                    <label class="form-check-label" for="remember">Remember me</label>
-                                </div>
-
-                                <div class="d-grid">
-                                    <button class="btn btn-dark btn-lg fw-medium" type="submit">Sign In</button>
-                                </div>
-                            </form>
-
+                <form method="POST" action="{{ route('login.post') }}" novalidate>
+                    @csrf
+                    <div class="rt-input @error('email') is-invalid @enderror">
+                        <iconify-icon icon="solar:letter-outline"></iconify-icon>
+                        <div class="rt-float">
+                            <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com"
+                                autocomplete="username" required autofocus>
+                            <label for="email">Email address</label>
                         </div>
                     </div>
 
-                </div>
+                    <div class="rt-input @error('email') is-invalid @enderror">
+                        <iconify-icon icon="solar:lock-keyhole-minimalistic-outline"></iconify-icon>
+                        <div class="rt-float">
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                autocomplete="current-password" required>
+                            <label for="password">Password</label>
+                        </div>
+                        <button type="button" class="rt-eye" aria-label="Show password"
+                            onclick="const i=document.getElementById('password');i.type=i.type==='password'?'text':'password';this.firstElementChild.setAttribute('icon',i.type==='password'?'solar:eye-outline':'solar:eye-closed-outline')">
+                            <iconify-icon icon="solar:eye-outline"></iconify-icon>
+                        </button>
+                    </div>
+
+                    @if ($errors->any())
+                        <div class="rt-login-error" role="alert">
+                            <iconify-icon icon="solar:danger-circle-outline"></iconify-icon>
+                            {{ $errors->first('email') ?: $errors->first() }}
+                        </div>
+                    @endif
+
+                    <label class="rt-remember">
+                        <input type="checkbox" class="form-check-input" name="remember" @checked(old('remember'))>
+                        <span>Keep me signed in</span>
+                    </label>
+
+                    <button class="btn btn-primary rt-login-btn" type="submit">Sign in</button>
+                </form>
             </div>
+
+            <p class="rt-login-foot">&copy; {{ date('Y') }} {{ setting('business_name', config('app.name')) }}</p>
         </div>
-    </div>
+    </main>
 @endsection

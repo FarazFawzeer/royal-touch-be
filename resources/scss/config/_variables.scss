@@ -7,8 +7,8 @@
 $prefix: 'taplox-';
 
 // Font Family
-$font-family-primary: "Roboto", sans-serif;
-$font-family-secondary: "Roboto", sans-serif;
+$font-family-primary: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-secondary: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
 // custom variable
 $logo-lg-height: var(--#{$prefix}logo-lg-height);
@@ -43,44 +43,44 @@ $footer-color: var(--#{$prefix}link-color);
 
 // scss-docs-start gray-color-variables
 $white: #ffffff;
-$gray-100: #f8f9fa;
-$gray-200: #eef2f7;
-$gray-300: #d8dfe7;
-$gray-400: #b0b0bb;
-$gray-500: #8486a7;
-$gray-600: #687d92;
-$gray-700: #424e5a;
-$gray-800: #36404a;
-$gray-900: #21252e;
+$gray-100: #f8faf9;
+$gray-200: #eef3f1;
+$gray-300: #dfe7e4;
+$gray-400: #bccac5;
+$gray-500: #869690;
+$gray-600: #62726c;
+$gray-700: #43524d;
+$gray-800: #2d3a36;
+$gray-900: #18241f;
 $black: #000000;
 // scss-docs-end gray-color-variables
 
 
 // scss-docs-start color-variables
-$blue: #1a80f8;
+$blue: #3d8fd9;
 $indigo: #53389f;
-$purple: #7942ed;
-$pink: #ff86c8;
-$red: #f42557;
-$orange: #f0934e;
-$yellow: #f4c006;
-$green: #17c553;
-$teal: #040505;
-$cyan: #63b7e6;
+$purple: #7c5cc4;
+$pink: #e0789a;
+$red: #e5484d;
+$orange: #ef9f3a;
+$yellow: #c9a043;
+$green: #20a86a;
+$teal: #13735f;
+$cyan: #3d9bd8;
 // scss-docs-end color-variables
 
 // scss-docs-start theme-color-variables
-$primary: $blue;
+$primary: $teal;
 $secondary: $gray-600;
 $blue: $blue;
 $indigo: $indigo;
-$purple: $purple;
-$pink: $pink;
+$purple: #7c5cc4;
+$pink: #e0789a;
 $danger: $red;
-$orange: $orange;
+$orange: #ef9f3a;
 $warning: $orange;
 $success: $green;
-$info: $purple;
+$info: $cyan;
 $light: $gray-200;
 $dark: $gray-900;
 // scss-docs-end theme-color-variables
@@ -467,8 +467,8 @@ $position-values: (
 // Body
 //
 
-$body-bg: #f8f7fa;
-$body-color: #5d7186;
+$body-bg: #f3f6f4;
+$body-color: #4c5b56;
 $body-text-align: null;
 
 // Dark Mode
@@ -584,10 +584,10 @@ $border-color-translucent: rgba($black, .175);
 // scss-docs-end border-variables
 
 // scss-docs-start border-radius-variables
-$border-radius: .35rem;
-$border-radius-sm: .25rem;
-$border-radius-lg: .5rem;
-$border-radius-xl: 1rem;
+$border-radius: .55rem;
+$border-radius-sm: .4rem;
+$border-radius-lg: .8rem;
+$border-radius-xl: 1.1rem;
 $border-radius-xxl: 2rem;
 $border-radius-pill: 50rem;
 // scss-docs-end border-radius-variables
@@ -596,9 +596,9 @@ $border-radius-2xl: $border-radius-xxl; // Deprecated in v5.3.0
 // fusv-enable
 
 // scss-docs-start box-shadow-variables
-$box-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.03);
+$box-shadow: 0 1px 2px rgba(12, 40, 35, .04), 0 6px 18px -6px rgba(12, 40, 35, .08);
 $box-shadow-sm: 0 .125rem .25rem rgba($black, .075);
-$box-shadow-lg: 0 5px 10px rgba(30, 32, 37, 0.12);
+$box-shadow-lg: 0 18px 40px -12px rgba(12, 40, 35, .22);
 $box-shadow-inset: inset 0 1px 2px rgba($black, .075);
 // scss-docs-end box-shadow-variables
 
@@ -695,7 +695,7 @@ $headings-font-family: $font-family-secondary;
 $headings-font-style: null;
 $headings-font-weight: 500;
 $headings-line-height: 1.1;
-$headings-color: #313b5e;
+$headings-color: #10302a;
 // scss-docs-end headings-variables
 
 // scss-docs-start display-headings
@@ -767,12 +767,12 @@ $mark-bg: $yellow-100;
 // Customizes the `.table` component with basic values, each used across all table variations.
 
 // scss-docs-start table-variables
-$table-cell-padding-y: .85rem;
-$table-cell-padding-x: .85rem;
+$table-cell-padding-y: .8rem;
+$table-cell-padding-x: 1rem;
 $table-cell-padding-y-sm: .5rem;
 $table-cell-padding-x-sm: .5rem;
 
-$table-cell-vertical-align: top;
+$table-cell-vertical-align: middle;
 
 $table-color: var(--#{$prefix}body-color);
 $table-bg: transparent;
@@ -790,7 +790,7 @@ $table-active-bg: rgba(var(--#{$prefix}black-rgb), $table-active-bg-factor);
 
 $table-hover-color: $table-color;
 $table-hover-bg-factor: 0.02;
-$table-hover-bg: rgba(var(--#{$prefix}black-rgb), $table-hover-bg-factor);
+$table-hover-bg: rgba(19, 115, 95, .035);
 
 $table-border-factor: .1;
 $table-border-width: var(--#{$prefix}border-width);

@@ -9,11 +9,8 @@
         'This year' => [today()->startOfYear(), today()],
     ];
 @endphp
-<form class="d-flex flex-wrap gap-2 align-items-center" action="{{ $action }}">
-    <input type="date" name="from" class="form-control" style="width:auto" value="{{ $from->toDateString() }}">
-    <span>to</span>
-    <input type="date" name="to" class="form-control" style="width:auto" value="{{ $to->toDateString() }}">
-    <button class="btn btn-primary">Show</button>
+<form class="d-flex flex-wrap gap-2 align-items-center" action="{{ $action }}" data-auto-filter="reload">
+    <div class="rt-daterange"><input type="date" name="from" class="form-control" value="{{ $from->toDateString() }}" title="From"><span>to</span><input type="date" name="to" class="form-control" value="{{ $to->toDateString() }}" title="To"></div>
     <div class="btn-group btn-group-sm flex-wrap">
         @foreach ($presets as $label => [$f, $t])
             <a class="btn btn-light {{ $f->isSameDay($from) && $t->isSameDay($to) ? 'active' : '' }}" href="{{ $action }}?from={{ $f->toDateString() }}&to={{ $t->toDateString() }}">{{ $label }}</a>

@@ -58,8 +58,8 @@
                 <div class="fw-medium">${RT.esc(it.name)}</div>
                 <small class="text-muted">${RT.esc(it.sku)} · ${it.stock} in stock</small>
                 <small class="text-danger d-none stock-warn"> — more than in stock</small></td>
-            <td><input type="number" min="1" name="items[${i}][quantity]" class="form-control qty" value="${preset.quantity ?? 1}" required></td>
-            <td><input type="number" min="0" step="0.01" name="items[${i}][unit_price]" class="form-control price" value="${preset.unit_price ?? it[priceField]}" required></td>
+            <td><input type="number" min="1" name="items[${i}][quantity]" class="form-control qty" value="${RT.esc(preset.quantity ?? 1)}" required></td>
+            <td><input type="number" min="0" step="0.01" name="items[${i}][unit_price]" class="form-control price" value="${RT.esc(preset.unit_price ?? it[priceField])}" required></td>
             <td class="num line">—</td>
             <td><button type="button" class="btn btn-sm btn-soft-danger remove">✕</button></td>`;
         tbody.appendChild(tr);

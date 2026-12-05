@@ -141,6 +141,11 @@ class InvoiceController extends Controller
         }
 
         DB::transaction(function () use ($invoice) {
+            // Lock and re-check, so a double click can't return the stock twice.
+            $invoice = Invoice::whereKey($invoice->id)->lockForUpdate()->first();
+            if ($invoice->status === 'void') {
+                return;
+            }
             $this->inventory->restore($invoice, 'wholesale_void', "Invoice {$invoice->invoice_no} voided");
             $invoice->update(['status' => 'void']);
         });

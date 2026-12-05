@@ -14,13 +14,17 @@ class Setting extends Model
         'business_phone' => '',
         'business_email' => '',
         'business_address' => '',
+        'business_reg_no' => '',
+        'business_website' => '',
+        'signatory_name' => '',
         'whatsapp_number' => '',
         'currency_symbol' => 'Rs.',
         'low_stock_default' => '5',
         'expiry_alert_days' => '60',
         'default_delivery_fee' => '350',
         'receipt_footer' => 'Thank you for shopping with us!',
-        'invoice_terms' => 'Payment due within 30 days.',
+        'invoice_terms' => "Payment due within 30 days.
+Goods once sold are not returnable unless damaged on arrival.",
         'logo' => '',
     ];
 

@@ -52,7 +52,7 @@
 
                     <div class="mb-3">
                         <label for="password" class="form-label">New Password (optional)</label>
-                        <input type="password" name="password" class="form-control @error('password') is-invalid @enderror">
+                        <input type="password" name="password" autocomplete="new-password" class="form-control @error('password') is-invalid @enderror">
                         @error('password')
                             <small class="text-danger">{{ $message }}</small>
                         @enderror
@@ -64,8 +64,17 @@
                     </div>
 
                     <div class="mb-3">
+                        <label for="current_password" class="form-label">Current Password</label>
+                        <input type="password" name="current_password" id="current_password" autocomplete="current-password" class="form-control @error('current_password') is-invalid @enderror">
+                        <small class="text-muted">Needed only when you change your email or password.</small>
+                        @error('current_password')
+                            <br><small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
                         <label for="image_path" class="form-label">Profile Picture</label>
-                        <input type="file" name="image_path"
+                        <input type="file" name="image_path" accept="image/jpeg,image/png,image/webp,image/gif"
                             class="form-control @error('image_path') is-invalid @enderror">
                         @error('image_path')
                             <small class="text-danger">{{ $message }}</small>
@@ -74,7 +83,7 @@
 
                     @if ($user->image_path)
                         <div class="mb-3">
-                            <img src="{{ asset($user->image_path) }}" alt="Profile Image" class="rounded"
+                            <img src="{{ image_url($user->image_path) }}" alt="Profile Image" class="rounded"
                                 style="width:100px;height:100px;object-fit:cover;">
                         </div>
                     @endif

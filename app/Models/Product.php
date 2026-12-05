@@ -48,7 +48,7 @@ class Product extends Model
 
     public function getImageUrlAttribute(): string
     {
-        return $this->image ? asset($this->image) : asset('images/placeholder-product.svg');
+        return image_url($this->image, 'images/placeholder-product.svg');
     }
 
     /** Products the customer website may show: active, published, with stock. */

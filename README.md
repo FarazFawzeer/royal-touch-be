@@ -79,6 +79,29 @@ POST /api/orders
 
 The order appears in **Online orders** as *Pending* with source *Website*.
 
+### Images (fast WebP copies)
+
+Every uploaded picture (JPG, PNG, GIF, BMP) also gets a WebP copy with the same name, e.g. `…/abc123.jpg` → `…/abc123.webp`. The copy is resized to at most 1600 px on its longest side, at quality 80, so it is usually 60–90% smaller. The API returns both:
+
+| Field | WebP field |
+| --- | --- |
+| `settings.logo` | `logo_webp` |
+| `brands[].logo` | `logo_webp` |
+| `categories[].image` | `image_webp` |
+| `products[].image` | `image_webp` |
+| `products/{slug}.images[]` | `images_webp[]` (same order; `null` where there is no copy) |
+
+On the website, use the WebP and keep the original as the fallback:
+
+```html
+<picture>
+  <source srcset="{image_webp}" type="image/webp">
+  <img src="{image}" alt="{name}" loading="lazy" decoding="async" width="600" height="600">
+</picture>
+```
+
+To create WebP copies for pictures uploaded before this existed: `php artisan images:webp` (add `--force` to remake them all).
+
 ## Where things are
 
 | What | Where |

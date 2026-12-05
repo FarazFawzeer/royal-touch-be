@@ -6,6 +6,9 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
+// Installable app (home screen): manifest is public so the browser can read it before login.
+Route::get('/manifest.webmanifest', \App\Http\Controllers\AppManifestController::class)->name('manifest');
+
 /*
 | Guest routes
 */
@@ -17,7 +20,7 @@ Route::middleware('guest')->group(function () {
 /*
 | Admin panel. Each area is guarded by module:<name>; see User::MODULES.
 */
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/', DashboardController::class)->name('root');
 

@@ -14,6 +14,8 @@
                             <div class="col-md-6 mb-3"><label class="form-label">Business name *</label><input name="business_name" class="form-control" value="{{ old('business_name', $settings['business_name']) }}" required></div>
                             <div class="col-md-6 mb-3"><label class="form-label">Phone</label><input name="business_phone" class="form-control" value="{{ old('business_phone', $settings['business_phone']) }}"></div>
                             <div class="col-md-6 mb-3"><label class="form-label">Email</label><input type="email" name="business_email" class="form-control" value="{{ old('business_email', $settings['business_email']) }}"></div>
+                            <div class="col-md-6 mb-3"><label class="form-label">Website</label><input name="business_website" class="form-control" placeholder="www.royaltouch.lk" value="{{ old('business_website', $settings['business_website']) }}"></div>
+                            <div class="col-md-6 mb-3"><label class="form-label">Business registration no.</label><input name="business_reg_no" class="form-control" placeholder="Shown on invoices, optional" value="{{ old('business_reg_no', $settings['business_reg_no']) }}"></div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">WhatsApp number</label>
                                 <input name="whatsapp_number" class="form-control" placeholder="+94 77 123 4567" value="{{ old('whatsapp_number', $settings['whatsapp_number']) }}">
@@ -36,7 +38,8 @@
                     <div class="card-header"><h5 class="card-title mb-0">Receipts &amp; invoices</h5></div>
                     <div class="card-body">
                         <div class="mb-3"><label class="form-label">Receipt footer</label><input name="receipt_footer" class="form-control" value="{{ old('receipt_footer', $settings['receipt_footer']) }}"></div>
-                        <div class="mb-0"><label class="form-label">Invoice terms</label><textarea name="invoice_terms" rows="2" class="form-control">{{ old('invoice_terms', $settings['invoice_terms']) }}</textarea></div>
+                        <div class="mb-3"><label class="form-label">Signed by (name on invoices)</label><input name="signatory_name" class="form-control" placeholder="e.g. Mrs. A. Perera (Owner)" value="{{ old('signatory_name', $settings['signatory_name']) }}"></div>
+                        <div class="mb-0"><label class="form-label">Invoice terms &amp; conditions</label><textarea name="invoice_terms" rows="4" class="form-control">{{ old('invoice_terms', $settings['invoice_terms']) }}</textarea><small class="text-muted">One term per line; each line becomes a numbered point on the invoice.</small></div>
                     </div>
                 </div>
             </div>

@@ -16,7 +16,7 @@
                     <img src="{{ $product->image_url }}" class="img-fluid rounded mb-3" style="max-height:260px" alt="">
                     @if ($product->images->count())
                         <div class="d-flex flex-wrap gap-2 justify-content-center">
-                            @foreach ($product->images as $img)<img src="{{ $img->url }}" class="thumb" alt="">@endforeach
+                            @foreach ($product->images as $img)<img src="{{ $img->url }}" class="thumb" alt="" loading="lazy" decoding="async">@endforeach
                         </div>
                     @endif
                 </div>

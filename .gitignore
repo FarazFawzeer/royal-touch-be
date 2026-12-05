@@ -22,6 +22,7 @@ yarn-error.log
 /.vscode
 /.zed
 /public/uploads/*
+!/public/uploads/.htaccess
 !/public/uploads/users/
 /public/uploads/users/*
 !/public/uploads/users/.gitkeep

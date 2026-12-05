@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>{{ $report['title'] }}</title>
+<html lang="en"><head><meta charset="utf-8"><title>{{ $report['title'] }} - {{ setting('business_name', config('app.name')) }}</title>
 <style>
     @page { margin: 26px 30px; }
     body { font-family: DejaVu Sans, sans-serif; font-size: 10px; color: #222; }
-    h1 { font-size: 17px; margin: 0; color: #5b3e96; }
+    h1 { font-size: 17px; margin: 0; color: #13735f; }
     .muted { color: #777; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th { background: #f1eef6; text-align: left; padding: 6px; font-size: 9px; text-transform: uppercase; }
+    th { background: #eef3f1; text-align: left; padding: 6px; font-size: 9px; text-transform: uppercase; }
     td { padding: 5px 6px; border-bottom: 1px solid #eee; }
     .r { text-align: right; }
     .total td { font-weight: bold; background: #fafafa; }

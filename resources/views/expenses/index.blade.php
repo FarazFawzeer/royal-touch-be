@@ -55,12 +55,13 @@
         <div class="col-xl-8">
             <div class="card">
                 <div class="card-header">
-                    <form class="row g-2">
-                        <div class="col-md-3"><input type="date" name="from" class="form-control" value="{{ $from }}"></div>
-                        <div class="col-md-3"><input type="date" name="to" class="form-control" value="{{ $to }}"></div>
-                        <div class="col-md-3"><select name="category" class="form-select"><option value="">All categories</option>@foreach ($categories as $c)<option value="{{ $c->id }}" @selected(request('category') == $c->id)>{{ $c->name }}</option>@endforeach</select></div>
-                        <div class="col-md-3"><button class="btn btn-primary w-100">Filter</button></div>
-                    </form>
+                    <form class="rt-filterbar" data-auto-filter>
+
+                <div class="rt-filter-fields">
+                    <select name="category" class="form-select"><option value="">All categories</option>@foreach ($categories as $c)<option value="{{ $c->id }}" @selected(request('category') == $c->id)>{{ $c->name }}</option>@endforeach</select>
+                    <div class="rt-daterange"><input type="date" name="from" class="form-control" value="{{ $from }}" title="From"><span>to</span><input type="date" name="to" class="form-control" value="{{ $to }}" title="To"></div>
+                </div>
+            </form>
                 </div>
                 <div class="card-body border-bottom">
                     <div class="d-flex flex-wrap gap-3 align-items-center">
@@ -72,7 +73,7 @@
                 </div>
                 <div class="table-responsive">
                     <table class="table table-hover table-centered mb-0">
-                        <thead class="table-light"><tr><th>Date</th><th>Category</th><th>Description</th><th>Paid by</th><th class="num">Amount</th><th></th></tr></thead>
+                        <thead class="table-light"><tr><th>Date</th><th>Category</th><th>Description</th><th>Paid by</th><th class="num">Amount</th><th class="text-end">Actions</th></tr></thead>
                         <tbody>
                             @forelse ($expenses as $e)
                                 <tr>
@@ -82,9 +83,9 @@
                                         <br><small class="text-muted">{{ $e->creator?->name }}</small></td>
                                     <td>{{ $methods[$e->payment_method] ?? $e->payment_method }}</td>
                                     <td class="num fw-medium">{{ money($e->amount) }}</td>
-                                    <td class="text-end text-nowrap">
-                                        <a href="{{ route('admin.expenses.index', array_merge(request()->query(), ['edit' => $e->id])) }}" class="btn btn-sm btn-light">Edit</a>
-                                        <form method="POST" action="{{ route('admin.expenses.destroy', $e) }}" class="d-inline" data-confirm="Delete this expense?">@csrf @method('DELETE')<button class="btn btn-sm btn-soft-danger">✕</button></form>
+                                    <td class="text-end rt-actions" onclick="event.stopPropagation()">
+                                        @include('partials.act', ['do' => 'edit', 'href' => route('admin.expenses.index', array_merge(request()->query(), ['edit' => $e->id]))])
+                                        @include('partials.act', ['do' => 'delete', 'action' => route('admin.expenses.destroy', $e), 'method' => 'DELETE', 'confirm' => 'Delete this expense?'])
                                     </td>
                                 </tr>
                             @empty
