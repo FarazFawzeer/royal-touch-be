@@ -21,7 +21,8 @@ class LoginController extends Controller
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials, $request->filled('remember'))) {
+        // Staff whose login has been switched off cannot sign in.
+        if (Auth::attempt($credentials + ['is_active' => true], $request->filled('remember'))) {
             $request->session()->regenerate();
             return redirect()->intended('/'); // redirect after login
         }

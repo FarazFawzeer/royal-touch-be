@@ -12,17 +12,10 @@
                     <div class="card border-0 shadow-lg">
                         <div class="card-body p-5">
                             <div class="text-center">
-                                <div class="mx-auto mb-4 text-center auth-logo">
-                                    <a href="#" class="logo-dark">
-                                        <img src="/images/logo-dark.png" height="32" alt="{{ config('app.name') }}">
-                                    </a>
-
-                                    <a href="#" class="logo-light">
-                                        <img src="/images/logo-light.png" height="28" alt="{{ config('app.name') }}">
-                                    </a>
+                                <div class="mx-auto mb-3 text-center">
+                                    @include('partials.brand-logo', ['size' => 24, 'height' => 64])
                                 </div>
-                                {{-- <h4 class="fw-bold text-dark mb-2">Welcome Back!</h3>
-                                    <p class="text-muted">Login in to your account to continue</p> --}}
+                                <p class="text-muted">Sign in to the admin panel</p>
                             </div>
                             <form method="POST" action="{{ route('login.post') }}" class="mt-4">
                                 @csrf

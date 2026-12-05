@@ -1,0 +1,41 @@
+/* Royal Touch Cosmetics — small additions on top of the admin theme. */
+.rt-wordmark { font-weight: 700; letter-spacing: .02em; white-space: nowrap; color: var(--bs-primary); line-height: 1; }
+.rt-crown { color: #c9a227; }
+.logo-box .logo-sm .rt-wordmark { font-size: 16px !important; }
+
+.rt-stat { display: flex; align-items: center; gap: 12px; }
+.rt-stat .rt-stat-icon { width: 44px; height: 44px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.rt-stat h4 { margin: 0; font-variant-numeric: tabular-nums; }
+.rt-stat p { margin: 0; color: var(--bs-secondary-color); font-size: .85rem; }
+
+.table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-sm-actions .btn { padding: .15rem .45rem; }
+.thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; background: var(--bs-light); }
+.thumb-lg { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; }
+
+/* Item picker dropdown (POS, purchases, orders, invoices) */
+.rt-picker { position: relative; }
+.rt-picker-results { position: absolute; z-index: 1050; left: 0; right: 0; top: 100%; max-height: 320px; overflow-y: auto;
+    background: #fff; border: 1px solid var(--bs-border-color); border-radius: 0 0 8px 8px; box-shadow: 0 8px 24px rgba(0,0,0,.12); display: none; }
+.rt-picker-results.show { display: block; }
+.rt-picker-item { padding: .5rem .75rem; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--bs-border-color-translucent); }
+.rt-picker-item:hover, .rt-picker-item.active { background: var(--bs-primary-bg-subtle); }
+.rt-picker-item small { color: var(--bs-secondary-color); }
+
+.line-items input.form-control { min-width: 80px; }
+.line-items td { vertical-align: middle; }
+
+/* POS */
+.pos-cart { min-height: 320px; }
+.pos-total { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pos-scan { font-size: 1.15rem; padding: .75rem 1rem; }
+
+.timeline-sm { list-style: none; padding-left: 0; margin: 0; }
+.timeline-sm li { position: relative; padding: 0 0 .9rem 1.25rem; border-left: 2px solid var(--bs-border-color); margin-left: .35rem; }
+.timeline-sm li::before { content: ''; position: absolute; left: -6px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--bs-primary); }
+
+@media print {
+    .app-sidebar, .app-topbar, .footer, .no-print { display: none !important; }
+    .page-content { margin: 0 !important; padding: 0 !important; }
+}
+html[data-bs-theme="dark"] .rt-picker-results { background: #22282e; }

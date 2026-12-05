@@ -1,122 +1,40 @@
-@extends('layouts.vertical', ['subtitle' => 'Admin View'])
+@extends('layouts.vertical', ['subtitle' => 'Staff logins'])
 
 @section('content')
-    @include('layouts.partials.page-title', ['title' => 'Admin', 'subtitle' => 'View'])
-
+    @include('partials.page-header', ['title' => 'Staff logins', 'subtitle' => 'Each person sees only the areas you give them',
+        'actions' => '<a href="'.route('admin.users.create').'" class="btn btn-primary">Add staff login</a>'])
 
     <div class="card">
-        <div class="card-header">
-            <h5 class="card-title">Admin List</h5>
-            <p class="card-subtitle">All admins in your system with details.</p>
+        <div class="table-responsive">
+            <table class="table table-hover table-centered mb-0">
+                <thead class="table-light"><tr><th>Name</th><th>Email / phone</th><th>Role</th><th>Can open</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                    @foreach ($users as $user)
+                        <tr class="{{ $user->is_active ? '' : 'text-muted' }}">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="{{ $user->image_path ? asset($user->image_path) : asset('images/users/avatar-6.jpg') }}" class="avatar-sm rounded-circle" style="object-fit:cover" alt="">
+                                    <span class="fw-medium">{{ $user->name }}</span>
+                                </div>
+                            </td>
+                            <td>{{ $user->email }}<br><small class="text-muted">{{ $user->phone }}</small></td>
+                            <td>{{ $user->type }}</td>
+                            <td style="max-width:320px"><small>{{ $user->isSuperAdmin() ? 'Everything' : (collect($user->modules())->map(fn ($m) => ucfirst($m))->implode(', ') ?: 'Nothing yet') }}</small></td>
+                            <td>{!! $user->is_active ? '<span class="badge bg-success-subtle text-success">Active</span>' : '<span class="badge bg-secondary">Switched off</span>' !!}</td>
+                            <td class="text-end text-nowrap">
+                                <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-sm btn-light">Edit</a>
+                                @if ($user->is_active && ! $user->isSuperAdmin() && ! $user->is(auth()->user()))
+                                    <form method="POST" action="{{ route('admin.users.destroy', $user) }}" class="d-inline" data-confirm="Switch off {{ $user->name }}'s login? They will not be able to sign in.">
+                                        @csrf @method('DELETE')
+                                        <button class="btn btn-sm btn-soft-danger">Switch off</button>
+                                    </form>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
-
-        <div class="card-body">
-            <div class="table-responsive">
-                <div class="table-responsive">
-                    <table class="table table-hover table-centered">
-                        <thead class="table-light">
-                            <tr>
-                                <th scope="col">Name</th>
-                                <th scope="col">Email</th>
-                                <th scope="col">Role</th>
-                                <th scope="col">Updated At</th>
-                                <th scope="col">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($users as $user)
-                                <tr id="user-{{ $user->id }}">
-                                    <td>
-                                        <div class="d-flex align-items-center gap-2">
-                                            <img src="{{ $user->image_path ? asset($user->image_path) : asset('/images/users/avatar-6.jpg') }}"
-                                                alt="{{ $user->name }}" class="avatar-sm rounded-circle">
-                                            <div>
-                                                <h6 class="mb-0">{{ $user->name }}</h6>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>{{ $user->email }}</td>
-                                    <td>{{ ucfirst($user->type) }}</td>
-                                    <td>{{ $user->updated_at->format('d M Y, h:i A') }}</td>
-                                    <td>
-                                        <button type="button" class="btn btn-danger btn-sm w-100 delete-user"
-                                            data-id="{{ $user->id }}">
-                                            Delete
-                                        </button>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5" class="text-center text-muted">No users found.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-
-                    </table>
-
-                    {{-- Pagination --}}
-                    <div class="d-flex justify-content-end mt-3">
-                        {{ $users->links() }}
-                    </div>
-                </div>
-
-
-            </div>
-        </div>
+        <div class="card-footer">{{ $users->links() }}</div>
     </div>
-
-
-    <script>
-        document.querySelectorAll('.delete-user').forEach(button => {
-            button.addEventListener('click', function() {
-                let userId = this.dataset.id;
-
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, delete it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        fetch("{{ url('admin/users') }}/" + userId, {
-                                method: 'DELETE',
-                                headers: {
-                                    'X-CSRF-TOKEN': "{{ csrf_token() }}",
-                                    'Accept': 'application/json'
-                                }
-                            })
-                            .then(response => response.json())
-                            .then(data => {
-                                if (data.success) {
-                                    // Remove the deleted row
-                                    document.getElementById('user-' + userId).remove();
-
-                                    Swal.fire(
-                                        'Deleted!',
-                                        data.message,
-                                        'success'
-                                    );
-                                } else {
-                                    Swal.fire(
-                                        'Error!',
-                                        data.message || 'Something went wrong!',
-                                        'error'
-                                    );
-                                }
-                            })
-                            .catch(error => {
-                                Swal.fire(
-                                    'Error!',
-                                    'Something went wrong!',
-                                    'error'
-                                );
-                            });
-                    }
-                });
-            });
-        });
-    </script>
 @endsection

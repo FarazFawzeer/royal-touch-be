@@ -12,9 +12,6 @@
 
         <div class="card-body">
             {{-- Success message --}}
-            @if (session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
 
             {{-- VIEW MODE --}}
             <div id="profileView">
